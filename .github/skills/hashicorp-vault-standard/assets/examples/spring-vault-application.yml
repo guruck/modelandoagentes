@@ -1,0 +1,57 @@
+# ==============================================================================
+# Padrao Corporativo: Spring Boot + HashiCorp Vault (Cache & Lease Rotation)
+# ==============================================================================
+spring:
+  application:
+    name: meu-microsservico
+  config:
+    import: vault://
+  cloud:
+    vault:
+      uri: ${VAULT_ADDR:https://vault.empresa.internal:8200}
+      fail-fast: true
+      # Selecione o metodo de autenticacao conforme o ambiente (KUBERNETES, AWS_IAM, AZURE_MSI, APPROLE)
+      authentication: ${VAULT_AUTH_METHOD:KUBERNETES}
+      kubernetes:
+        role: ${spring.application.name}-role
+        kubernetes-path: kubernetes
+        service-account-token-file: /var/run/secrets/kubernetes.io/serviceaccount/token
+      aws-iam:
+        role: ${spring.application.name}-role
+        aws-iam-path: aws
+      azure-msi:
+        role: ${spring.application.name}-role
+        azure-path: azure
+      app-role:
+        role-id: ${VAULT_APPROLE_ROLE_ID:}
+        secret-id: ${VAULT_APPROLE_SECRET_ID:}
+        app-role-path: approle
+
+      # Gestao de Ciclo de Vida e Cache de Leases (evita chamadas repetidas ao Vault)
+      session:
+        lifecycle:
+          enabled: true
+          expiry-threshold: 20% # Renova automaticamente quando restar 20% do TTL
+          min-renewal: 10s
+
+      # Exemplo: Credenciais Dinamicas de Banco de Dados (Rotacao Automatica)
+      database:
+        enabled: true
+        role: ${spring.application.name}-db-role
+        backend: database
+        username-property: spring.datasource.username
+        password-property: spring.datasource.password
+
+      # Exemplo: Segredos KV v2 (Chaves de API, Certificados)
+      kv:
+        enabled: true
+        backend: secret
+        default-context: ${spring.application.name}
+
+  # Configuracao do HikariCP para suportar rotacao de senha sem derrubar requisicoes
+  datasource:
+    url: jdbc:postgresql://db.empresa.internal:5432/appdb
+    hikari:
+      max-lifetime: 600000 # Menor que o max_ttl configurado no Vault (ex: 10 min)
+      connection-timeout: 5000
+      validation-timeout: 3000

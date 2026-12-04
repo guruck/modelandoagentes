@@ -1,0 +1,10 @@
+aws_region  = "us-east-1"
+bucket_name = "company-infra-history-lab"
+environment = "lab"
+
+# Use apenas em laboratório compatível com S3, como o emulador local.
+aws_endpoint = "http://127.0.0.1:4566"
+
+additional_tags = {
+  owner = "platform-team"
+}

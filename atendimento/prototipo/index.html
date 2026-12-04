@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Assistente de chamados — protótipo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 16px/1.5 system-ui, sans-serif;
+      background: #f3f5f7;
+      color: #17212b;
+    }
+    body { margin: 0; }
+    main { max-width: 900px; margin: 32px auto; padding: 0 20px; }
+    h1 { margin-bottom: 4px; }
+    .banner, .notice {
+      border: 1px solid #d5a500;
+      background: #fff7d6;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 16px 0;
+    }
+    section, .source {
+      background: white;
+      border: 1px solid #dce2e8;
+      border-radius: 8px;
+      padding: 18px;
+      margin: 16px 0;
+    }
+    label { display: block; font-weight: 650; margin: 12px 0 6px; }
+    textarea, select {
+      box-sizing: border-box;
+      width: 100%;
+      border: 1px solid #aeb9c4;
+      border-radius: 6px;
+      padding: 10px;
+      font: inherit;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    #draft { min-height: 160px; }
+    button {
+      border: 0;
+      border-radius: 6px;
+      background: #145da0;
+      color: white;
+      padding: 10px 14px;
+      margin: 12px 8px 0 0;
+      font: inherit;
+      cursor: pointer;
+    }
+    button.secondary { background: #4c5966; }
+    button:disabled { opacity: .6; cursor: wait; }
+    .muted { color: #4b5966; font-size: .94rem; }
+    .source h3 { margin: 0 0 6px; font-size: 1rem; }
+    #status { white-space: pre-wrap; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Assistente de chamados</h1>
+    <p class="muted">Protótipo local de apoio à revisão humana.</p>
+    <div class="banner">
+      <strong>Demonstração:</strong> use apenas dados fictícios ou anonimizados.
+      Nenhuma resposta é enviada ao solicitante. O modo padrão usa exemplos
+      fictícios e não chama um LLM.
+    </div>
+
+    <section>
+      <label for="query">Dúvida do chamado</label>
+      <textarea id="query" placeholder="Ex.: Como guardo uma credencial no cofre?"></textarea>
+      <label for="mode">Origem do rascunho</label>
+      <select id="mode">
+        <option value="demo">Demonstração com resposta fictícia</option>
+        <option value="llama_cpp">Qwen local via llama.cpp</option>
+      </select>
+      <button id="generate">Buscar contexto e preparar rascunho</button>
+    </section>
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <section id="review" hidden>
+      <h2>Revisão do analista</h2>
+      <p id="draft-label" class="notice"></p>
+      <label for="draft">Rascunho editável</label>
+      <textarea id="draft"></textarea>
+      <p class="muted">Edite, aprove ou descarte. Aprovar aqui não envia nem
+        registra a resposta em nenhum sistema.</p>
+      <button id="approve">Marcar revisão concluída</button>
+      <button id="discard" class="secondary">Descartar rascunho</button>
+    </section>
+
+    <section id="sources" hidden>
+      <h2>Contexto recuperado</h2>
+      <p class="muted">A correspondência lexical é apenas demonstrativa; não é
+        uma medida de confiança nem o classificador de produção.</p>
+      <div id="source-list"></div>
+    </section>
+  </main>
+  <script>
+    const query = document.querySelector("#query");
+    const mode = document.querySelector("#mode");
+    const generate = document.querySelector("#generate");
+    const status = document.querySelector("#status");
+    const review = document.querySelector("#review");
+    const sources = document.querySelector("#sources");
+    const draft = document.querySelector("#draft");
+
+    function showSources(items) {
+      const list = document.querySelector("#source-list");
+      list.replaceChildren();
+      for (const item of items) {
+        const card = document.createElement("article");
+        card.className = "source";
+        const title = document.createElement("h3");
+        title.textContent = `${item.kind}: ${item.title} (${item.id})`;
+        const content = document.createElement("p");
+        content.textContent = item.text;
+        const match = document.createElement("p");
+        match.className = "muted";
+        match.textContent = `Sobreposição lexical demonstrativa: ${item.match_ratio}`;
+        card.append(title, content, match);
+        list.append(card);
+      }
+      sources.hidden = items.length === 0;
+    }
+
+    generate.addEventListener("click", async () => {
+      generate.disabled = true;
+      review.hidden = true;
+      sources.hidden = true;
+      status.textContent = "Preparando sugestão...";
+      try {
+        const response = await fetch("/api/suggest", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({query: query.value, mode: mode.value})
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Falha ao preparar sugestão.");
+        showSources(result.sources || []);
+        if (result.status === "no_suggestion") {
+          status.textContent = result.message;
+          return;
+        }
+        draft.value = result.draft;
+        document.querySelector("#draft-label").textContent = result.label;
+        status.textContent = "Rascunho disponível para revisão.";
+        review.hidden = false;
+      } catch (error) {
+        status.textContent = `Não foi possível preparar sugestão: ${error.message}`;
+      } finally {
+        generate.disabled = false;
+      }
+    });
+
+    document.querySelector("#approve").addEventListener("click", () => {
+      status.textContent = "Revisão marcada nesta tela. Nada foi enviado ou salvo.";
+      review.hidden = true;
+    });
+    document.querySelector("#discard").addEventListener("click", () => {
+      draft.value = "";
+      review.hidden = true;
+      status.textContent = "Rascunho descartado nesta tela.";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+.terraform/
+terraform.tfvars
+*.pem
+*.key
+.env
+
+# O arquivo .terraform.lock.hcl deve ser versionado.
+
+# Personal
+planD.out
+ca.crt

@@ -1,0 +1,46 @@
+skills:
+  - id: hashicorp.terraform
+    titulo: HashiCorp Terraform
+    caminho: .github/skills/hashicorp-terraform
+    versao: 0.1.0
+    status: piloto
+    dominio:
+      - infraestrutura
+      - terraform
+      - seguranca
+    dependencias:
+      - terraform
+    dependencias_opcionais:
+      - tflint
+      - checkov
+      - tfsec
+  - id: hashicorp.vault
+    titulo: HashiCorp Vault
+    caminho: .github/skills/hashicorp-vault
+    versao: 0.1.0
+    status: piloto
+    dominio:
+      - seguranca
+      - secrets-management
+      - identidade
+      - hashicorp
+    dependencias:
+      - vault-cli-opcional
+    dependencias_opcionais:
+      - cluster-vault-isolado
+      - terraform
+  - id: hashicorp.vault-standard
+    titulo: HashiCorp Vault Standard
+    caminho: .github/skills/hashicorp-vault-standard
+    versao: 0.1.0
+    status: piloto
+    dominio:
+      - seguranca
+      - secrets-management
+      - identidade
+      - hashicorp
+    dependencias:
+      - vault-cli-opcional
+    dependencias_opcionais:
+      - cluster-vault-isolado
+      - terraform

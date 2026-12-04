@@ -1,0 +1,54 @@
+{
+  "knowledge_base": [
+    {
+      "id": "KB-DEMO-001",
+      "title": "Armazenamento seguro de credenciais (exemplo fictício)",
+      "text": "Use somente o cofre corporativo aprovado pela organização. Este material de demonstração não documenta o caminho nem as etapas específicas do ambiente. Nunca inclua o valor de uma credencial no chamado. Se as instruções oficiais do ambiente não estiverem disponíveis, encaminhe a dúvida ao responsável pelo cofre.",
+      "demo_draft": "Use somente o cofre corporativo aprovado pela organização. Não inclua o valor da credencial no chamado. Como este material de demonstração não descreve as etapas específicas do ambiente, confirme o procedimento na documentação oficial ou com o responsável pelo cofre antes de prosseguir."
+    },
+    {
+      "id": "KB-DEMO-002",
+      "title": "Acesso ao cofre corporativo (exemplo fictício)",
+      "text": "A solicitação de acesso ao cofre deve seguir o fluxo de aprovação definido pela organização. Este exemplo não contém nomes de grupos, URLs nem comandos reais. Em caso de dúvida sobre permissões, encaminhe ao responsável pelo serviço.",
+      "demo_draft": "O acesso deve seguir o fluxo de aprovação definido pela organização. Este material não contém as etapas específicas do ambiente; confirme o fluxo oficial ou encaminhe ao responsável pelo serviço."
+    },
+    {
+      "id": "KB-DEMO-003",
+      "title": "Boas práticas de segurança (exemplo fictício)",
+      "text": "Nunca compartilhe credenciais em canais não seguros. Este exemplo não contém informações sensíveis nem instruções reais. Em caso de dúvida sobre segurança, consulte o responsável pelo serviço.",
+      "demo_draft": "Nunca compartilhe credenciais em canais não seguros. Este material de demonstração não contém informações sensíveis; confirme as boas práticas com o responsável pelo serviço."
+    },
+    {
+      "id": "KB-DEMO-004",
+      "title": "Procedimentos de recuperação de credenciais (exemplo fictício)",
+      "text": "Em caso de perda de credenciais, siga o procedimento oficial da organização para recuperação. Este exemplo não contém etapas reais nem informações sensíveis. Consulte o responsável pelo serviço em caso de dúvida.",
+      "demo_draft": "Em caso de perda de credenciais, siga o procedimento oficial da organização. Este material de demonstração não contém etapas reais; confirme com o responsável pelo serviço."
+    },
+    {
+      "id": "KB-DEMO-005",
+      "title": "Atualização de credenciais (exemplo fictício)",
+      "text": "Para atualizar credenciais, siga o procedimento oficial da organização. Este exemplo não contém etapas reais nem informações sensíveis. Consulte o responsável pelo serviço em caso de dúvida.",
+      "demo_draft": "Para atualizar credenciais, siga o procedimento oficial da organização. Este material de demonstração não contém etapas reais; confirme com o responsável pelo serviço."
+    },
+    {
+      "id": "KB-DEMO-006",
+      "title": "Integrar Banco de dados com Cofre (exemplo fictício)",
+      "text": "Para realizar a integração do banco de dados com o cofre, siga o procedimento oficial da organização. Este exemplo não contém etapas reais nem informações sensíveis. Consulte o responsável pelo serviço em caso de dúvida.",
+      "demo_draft": "Para realizar a integração do banco de dados com o cofre, siga o procedimento oficial da organização. Este material de demonstração não contém etapas reais; confirme com o responsável pelo serviço."
+    }
+  ],
+  "similar_tickets": [
+    {
+      "id": "TICKET-DEMO-101",
+      "title": "Dúvida sobre guardar uma credencial",
+      "question": "Como armazenar uma credencial no cofre?",
+      "text": "A resposta histórica orientou a consultar o procedimento oficial do cofre e não enviar o segredo pelo chamado. Exemplo fictício, não validado para uso real."
+    },
+    {
+      "id": "TICKET-DEMO-102",
+      "title": "Solicitação de acesso ao cofre",
+      "question": "Como peço acesso ao cofre corporativo?",
+      "text": "A resposta histórica orientou a seguir o fluxo de aprovação da organização. Exemplo fictício, não validado para uso real."
+    }
+  ]
+}

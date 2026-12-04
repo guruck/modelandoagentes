@@ -1,0 +1,59 @@
+# Estrutura ilustrativa — dados fictícios
+
+## module/main.tf
+
+```hcl
+resource "example_resource" "this" {
+  name = var.name
+
+  tags = merge(var.tags, {
+    managed_by = "terraform"
+  })
+}
+```
+
+## module/variables.tf
+
+```hcl
+variable "name" {
+  description = "Nome público do recurso fictício"
+  type        = string
+
+  validation {
+    condition     = length(trimspace(var.name)) >= 3 && length(trimspace(var.name)) <= 63
+    error_message = "O nome deve conter entre 3 e 63 caracteres."
+  }
+}
+
+variable "tags" {
+  description = "Tags adicionais aplicadas ao recurso fictício"
+  type        = map(string)
+  default     = {}
+}
+```
+
+## module/outputs.tf
+
+```hcl
+output "resource_id" {
+  description = "Identificador do recurso fictício"
+  value       = example_resource.this.id
+}
+```
+
+## module/versions.tf
+
+```hcl
+terraform {
+  required_version = ">= 1.6.0, < 2.0.0"
+
+  required_providers {
+    example = {
+      source  = "example/example"
+      version = "~> 1.0"
+    }
+  }
+}
+```
+
+Observação: este exemplo usa identificadores e provedores fictícios. Não representa um provedor instalado ou um recurso aplicável sem adaptação real.

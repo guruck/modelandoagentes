@@ -21,10 +21,13 @@ O piloto cobre planejamento, criação, revisão e validação de módulos Terra
 │   ├── SKILL.md
 │   ├── references/
 │   └── assets/
-└── hashicorp-vault/
+├── hashicorp-vault/
+│   ├── SKILL.md
+│   ├── references/
+│   └── assets/
+└── sast-lite/
     ├── SKILL.md
-    ├── references/
-    └── assets/
+    └── references/
 docs/
 ├── piloto.md
 ├── criterios-de-qualidade.md
@@ -56,6 +59,16 @@ Uma segunda skill foi criada para planejar e revisar políticas, autenticação,
 - Checklist de validação: [`checks/vault-piloto.md`](checks/vault-piloto.md)
 
 A skill pode ser invocada com `/hashicorp-vault`. Ela não usa credenciais reais e não executa mutações sem aprovação humana.
+
+## Skill SAST Lite
+
+A skill [SAST Lite](.github/skills/sast-lite/SKILL.md) faz análise estática
+read-only para contextualizar findings SAST de ferramentas corporativas, como
+o Veracode, e revisar manualmente fluxos potencialmente vulneráveis. Não
+pressupõe CLI, integração ou formato de relatório. O uso de qualquer
+integração, bem como o envio de código ou artefatos, depende de autorização e
+das orientações aprovadas pela empresa. Sem resultado de scanner, a skill
+declara que a análise foi manual e não a apresenta como scan automatizado.
 
 ## Regras comuns
 

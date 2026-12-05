@@ -14,6 +14,7 @@ skills:
       - tflint
       - checkov
       - tfsec
+
   - id: hashicorp.vault
     titulo: HashiCorp Vault
     caminho: .github/skills/hashicorp-vault
@@ -29,6 +30,7 @@ skills:
     dependencias_opcionais:
       - cluster-vault-isolado
       - terraform
+
   - id: hashicorp.vault-standard
     titulo: HashiCorp Vault Standard
     caminho: .github/skills/hashicorp-vault-standard
@@ -44,3 +46,83 @@ skills:
     dependencias_opcionais:
       - cluster-vault-isolado
       - terraform
+
+  - id: seguranca.secrets-scan
+    titulo: Secrets Scan
+    caminho: .github/skills/secrets-scan
+    versao: 0.1.0
+    status: piloto
+    dominio:
+      - seguranca
+      - credenciais
+      - secrets-management
+    dependencias: []
+    dependencias_opcionais:
+      - gitleaks
+
+  - id: seguranca.dependency-audit
+    titulo: Dependency Audit
+    caminho: .github/skills/dependency-audit
+    versao: 0.1.0
+    status: piloto
+    dominio:
+      - seguranca
+      - dependencias
+      - supply-chain
+    dependencias: []
+    dependencias_opcionais:
+      - ferramentas-de-auditoria-por-ecossistema
+
+  - id: seguranca.auth-review
+    titulo: Auth Review
+    caminho: .github/skills/auth-review
+    versao: 0.1.0
+    status: piloto
+    dominio:
+      - seguranca
+      - autenticacao
+      - autorizacao
+      - identidade
+    dependencias: []
+    dependencias_opcionais: []
+
+  - id: seguranca.remediate-deps
+    titulo: Remediate Deps
+    caminho: .github/skills/remediate-deps
+    versao: 0.1.0
+    status: piloto
+    dominio:
+      - seguranca
+      - dependencias
+      - remediacao
+      - supply-chain
+    dependencias: []
+    dependencias_opcionais:
+      - gerenciador-de-pacotes-do-ecossistema
+
+  - id: seguranca.idor-check
+    titulo: IDOR Check
+    caminho: .github/skills/idor-check
+    versao: 0.1.0
+    status: piloto
+    dominio:
+      - seguranca
+      - autorizacao
+      - api
+      - idor
+    dependencias: []
+    dependencias_opcionais: []
+
+  - id: seguranca.sast-lite
+    titulo: SAST Lite
+    caminho: .github/skills/sast-lite
+    versao: 0.1.0
+    status: piloto
+    dominio:
+      - seguranca
+      - sast
+      - analise-estatica
+      - vulnerabilidades
+    dependencias: []
+    dependencias_opcionais:
+      - veracode-sast

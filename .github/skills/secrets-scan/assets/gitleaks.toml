@@ -1,0 +1,17 @@
+title = "org-secrets-config"
+
+[extend]
+useDefault = true
+
+# Regras customizadas da org — exemplos:
+[[rules]]
+id = "internal-api-key-prefix"
+description = "Chaves internas com prefixo corporativo"
+regex = '''int_(live|prod)_[A-Za-z0-9]{32}'''
+tags = ["key", "internal"]
+
+[[rules]]
+id = "connection-string-with-pass"
+description = "Connection string com senha embutida"
+regex = '''(?i)(postgres|mysql|mongodb|redis|amqp|jdbc):\/\/[^:\/\s]+:[^@\/\s]{6,}@'''
+tags = ["credential", "database"]
